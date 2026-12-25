@@ -1,0 +1,159 @@
+
+.complaints-page {
+  width: 100%;
+  color: #263c2d;
+}
+
+.complaints-page > h2 {
+  color: #263c2d;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.complaints-page > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.complaint-form {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  max-width: 750px;
+  margin-bottom: 30px;
+}
+
+.complaint-form h3,
+.my-complaints h3 {
+  color: #263c2d;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.complaint-form label {
+  display: block;
+  color: #263c2d;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dfd5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.complaint-form input:focus,
+.complaint-form select:focus,
+.complaint-form textarea:focus {
+  border-color: #263c2d;
+}
+
+.complaint-form textarea {
+  resize: vertical;
+}
+
+.complaint-form button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #263c2d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.complaint-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.my-complaints {
+  margin-top: 30px;
+}
+
+.complaint-card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.complaint-card h4 {
+  color: #263c2d;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.complaint-card p {
+  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.complaint-card strong {
+  color: #263c2d;
+}
+
+.complaint-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #fff0c9;
+  color: #956700;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.complaint-status.in-review {
+  background: #dceaff;
+  color: #245da8;
+}
+
+.complaint-status.resolved {
+  background: #d9f3df;
+  color: #23733a;
+}
+
+.complaint-status.rejected {
+  background: #ffe0e0;
+  color: #b52b2b;
+}
+
+.complaint-success,
+.complaint-error {
+  padding: 12px;
+  border-radius: 8px;
+  margin: 15px 0;
+  max-width: 750px;
+}
+
+.complaint-success {
+  background: #d9f3df;
+  color: #23733a;
+}
+
+.complaint-error {
+  background: #ffe0e0;
+  color: #a52222;
+}
+
+@media (max-width: 600px) {
+  .complaint-form,
+  .complaint-card {
+    padding: 17px;
+  }
+}

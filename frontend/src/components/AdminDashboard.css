@@ -1,0 +1,259 @@
+
+.admin-dashboard {
+  width: 100%;
+  padding: 10px 5px 30px;
+  color: #292d27;
+}
+
+.admin-dashboard h2 {
+  font-size: 28px;
+  color: #263d32;
+  margin-bottom: 8px;
+}
+
+.admin-dashboard > p {
+  color: #77766f;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.admin-filters button {
+  border: 1px solid #e5ded2;
+  background: #fffdf8;
+  color: #55564f;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.admin-filters button:hover {
+  background: #f5e7d9;
+  border-color: #bd704f;
+  color: #a44f32;
+}
+
+.admin-filters button:focus {
+  background: #a9573b;
+  color: white;
+  border-color: #a9573b;
+}
+
+.admin-entrepreneur-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.admin-entrepreneur-card {
+  background: #fffdf9;
+  border: 1px solid #eee5d9;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 18px rgba(57, 45, 30, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-entrepreneur-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(57, 45, 30, 0.10);
+}
+
+.admin-entrepreneur-card h3 {
+  font-size: 19px;
+  color: #a9573b;
+  margin-bottom: 18px;
+}
+
+.admin-entrepreneur-card p {
+  color: #66665f;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.admin-entrepreneur-card p strong {
+  color: #303b32;
+}
+
+.admin-entrepreneur-card button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 15px 8px 0 0;
+  transition: 0.2s ease;
+}
+
+.admin-entrepreneur-card button:first-child {
+  background: #2f6848;
+  color: white;
+}
+
+.admin-entrepreneur-card button:first-child:hover {
+  background: #214d34;
+}
+
+.admin-entrepreneur-card button:last-child {
+  background: #f8e5df;
+  color: #a33f32;
+}
+
+.admin-entrepreneur-card button:last-child:hover {
+  background: #a33f32;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .admin-dashboard h2 {
+    font-size: 23px;
+  }
+
+  .admin-filters {
+    gap: 8px;
+  }
+
+  .admin-filters button {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .admin-entrepreneur-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-entrepreneur-card {
+    padding: 19px;
+  }
+}
+
+
+/* Admin Statistics Cards */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.admin-stat-card {
+  background: #fffdf9;
+  border: 1px solid #eee5d9;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 5px 18px rgba(57, 45, 30, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(57, 45, 30, 0.10);
+}
+
+.admin-stat-card span {
+  display: block;
+  color: #77766f;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.admin-stat-card h3 {
+  color: #a9573b;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .admin-stat-card {
+    padding: 16px;
+  }
+
+  .admin-stat-card h3 {
+    font-size: 25px;
+  }
+
+  .admin-stat-card span {
+    font-size: 12px;
+  }
+}
+
+
+/* Admin Loading Design */
+
+.admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 18px;
+  color: #66665f;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.admin-spinner {
+  width: 45px;
+  height: 45px;
+  border: 4px solid #eee5d9;
+  border-top: 4px solid #a9573b;
+  border-radius: 50%;
+  animation: adminSpin 0.8s linear infinite;
+}
+
+@keyframes adminSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Admin Success and Error Message */
+
+.admin-message {
+  background: #edf7ef;
+  border: 1px solid #c8e5ce;
+  border-left: 4px solid #2f6848;
+  color: #28613c;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 22px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-loading {
+    min-height: 230px;
+  }
+
+  .admin-spinner {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-message {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+}
