@@ -209,3 +209,4 @@ HunarHub aims to support local entrepreneurship by providing small business owne
 **Project Type:** Full Stack Web Development  
 **Internship:** UnifiedMentor  
 **Domain:** Full Stack Web Development
+Production deployment configuration updated.
