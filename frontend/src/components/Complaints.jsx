@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './Complaints.css';
 
 function Complaints() {
@@ -17,7 +18,7 @@ function Complaints() {
   const fetchComplaints = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/complaints/my-complaints',
+        `${API_BASE_URL}/api/complaints/my-complaints`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -45,7 +46,7 @@ function Complaints() {
         const loadComplaints = async () => {
             try {
             const response = await fetch(
-                'http://localhost:5000/api/complaints/my-complaints',
+                `${API_BASE_URL}/api/complaints/my-complaints`,
                 {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -90,7 +91,7 @@ function Complaints() {
       setSubmitting(true);
 
       const response = await fetch(
-        'http://localhost:5000/api/complaints',
+        `${API_BASE_URL}/api/complaints`,
         {
           method: 'POST',
           headers: {

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './Availability.css';
 
 function Availability() {
@@ -30,7 +31,7 @@ function Availability() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/availability',
+          `${API_BASE_URL}/api/availability`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -73,7 +74,7 @@ function Availability() {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        'http://localhost:5000/api/availability',
+        `${API_BASE_URL}/api/availability`,
         {
           method: 'PUT',
           headers: {

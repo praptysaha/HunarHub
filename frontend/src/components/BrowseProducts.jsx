@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import BusinessProfile from './BusinessProfile';
 import './BrowseProducts.css';
 
@@ -81,7 +82,7 @@ function BrowseProducts() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/products?${params.toString()}`
+          `${API_BASE_URL}/api/products?${params.toString()}`
         );
 
         const data = await response.json();
@@ -114,7 +115,7 @@ function BrowseProducts() {
       });
 
       const response = await fetch(
-        `http://localhost:5000/api/reviews/product/${productId}`
+        `${API_BASE_URL}/api/reviews/product/${productId}`
       );
 
       const data = await response.json();
@@ -158,7 +159,7 @@ function BrowseProducts() {
 
       const token = localStorage.getItem('hunarhub_token');
 
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -294,7 +295,7 @@ function BrowseProducts() {
               <div className="browse-product-card" key={product._id}>
                 {product.image ? (
                   <img
-                    src={`http://localhost:5000${product.image}`}
+                    src={`${API_BASE_URL}${product.image}`}
                     alt={product.name}
                   />
                 ) : (
@@ -374,7 +375,7 @@ function BrowseProducts() {
 
             {selectedProduct.image && (
               <img
-                src={`http://localhost:5000${selectedProduct.image}`}
+                src={`${API_BASE_URL}${selectedProduct.image}`}
                 alt={selectedProduct.name}
               />
             )}

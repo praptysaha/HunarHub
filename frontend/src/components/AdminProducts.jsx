@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './AdminProducts.css';
 
 function AdminProducts() {
@@ -17,7 +18,7 @@ function AdminProducts() {
   const fetchProducts = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/products',
+        `${API_BASE_URL}/api/admin/products`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -41,7 +42,7 @@ function AdminProducts() {
   const fetchCategories = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/categories'
+        `${API_BASE_URL}/api/categories`
       );
 
       const data = await response.json();
@@ -85,7 +86,7 @@ function AdminProducts() {
       setMessage('');
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${id}`,
+        `${API_BASE_URL}/api/admin/products/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -125,7 +126,7 @@ function AdminProducts() {
       setMessage('');
 
       const response = await fetch(
-        'http://localhost:5000/api/categories',
+        `${API_BASE_URL}/api/categories`,
         {
           method: 'POST',
           headers: {
@@ -164,7 +165,7 @@ function AdminProducts() {
       setMessage('');
 
       const response = await fetch(
-        `http://localhost:5000/api/categories/${id}`,
+        `${API_BASE_URL}/api/categories/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -286,7 +287,7 @@ function AdminProducts() {
                     src={
                       product.image.startsWith('http')
                         ? product.image
-                        : `http://localhost:5000${product.image}`
+                        : `${API_BASE_URL}${product.image}`
                     }
                     alt={product.name}
                   />

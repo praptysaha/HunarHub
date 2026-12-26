@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function Profile({ user, onUserUpdate }) {
   const [formData, setFormData] = useState(() => ({
@@ -31,7 +32,7 @@ function Profile({ user, onUserUpdate }) {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/profile',
+        `${API_BASE_URL}/api/auth/profile`,
         {
           method: 'PUT',
           headers: {

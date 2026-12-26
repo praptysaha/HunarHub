@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function BusinessProfile({ user }) {
   const [entrepreneur, setEntrepreneur] = useState(null);
@@ -10,7 +11,7 @@ function BusinessProfile({ user }) {
     const fetchBusinessProfile = async () => {
       try {
         const profileResponse = await fetch(
-          `http://localhost:5000/api/auth/entrepreneurs/${user._id}`
+          `${API_BASE_URL}/api/auth/entrepreneurs/${user._id}`
         );
 
         const profileData = await profileResponse.json();
@@ -22,7 +23,7 @@ function BusinessProfile({ user }) {
         setEntrepreneur(profileData.entrepreneur);
 
         const productsResponse = await fetch(
-          `http://localhost:5000/api/products/entrepreneur/${user._id}`
+          `${API_BASE_URL}/api/products/entrepreneur/${user._id}`
         );
 
         const productsData = await productsResponse.json();
@@ -150,7 +151,7 @@ function BusinessProfile({ user }) {
                 <article className="business-product-card" key={product._id}>
                   {product.image ? (
                     <img
-                      src={`http://localhost:5000${product.image}`}
+                      src={`${API_BASE_URL}${product.image}`}
                       alt={product.name}
                     />
                   ) : (

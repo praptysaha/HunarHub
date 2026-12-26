@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import API_BASE_URL from '../config/api';
 import Profile from './Profile';
 import Products from './Products';
 import BrowseProducts from './BrowseProducts';
@@ -44,7 +45,7 @@ function Dashboard({ user: initialUser, onLogout, onUserUpdate }) {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/auth/profile',
+          `${API_BASE_URL}/api/auth/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -87,13 +88,13 @@ function Dashboard({ user: initialUser, onLogout, onUserUpdate }) {
 
         const [productResponse, requestResponse, orderResponse] =
           await Promise.all([
-            fetch('http://localhost:5000/api/products/my-products', {
+            fetch(`${API_BASE_URL}/api/products/my-products`, {
               headers
             }),
-            fetch('http://localhost:5000/api/service-requests/entrepreneur-requests', {
+            fetch(`${API_BASE_URL}/api/service-requests/entrepreneur-requests`, {
               headers
             }),
-            fetch('http://localhost:5000/api/orders/entrepreneur-orders', {
+            fetch(`${API_BASE_URL}/api/orders/entrepreneur-orders`, {
               headers
             })
           ]);
@@ -149,8 +150,8 @@ function Dashboard({ user: initialUser, onLogout, onUserUpdate }) {
         };
 
         const [orderResponse, requestResponse] = await Promise.all([
-          fetch('http://localhost:5000/api/orders/my-orders', { headers }),
-          fetch('http://localhost:5000/api/service-requests/my-requests', { headers })
+          fetch(`${API_BASE_URL}/api/orders/my-orders`, { headers }),
+          fetch(`${API_BASE_URL}/api/service-requests/my-requests`, { headers })
         ]);
 
         const [orderData, requestData] = await Promise.all([

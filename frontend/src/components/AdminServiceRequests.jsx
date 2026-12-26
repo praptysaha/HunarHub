@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './AdminServiceRequests.css';
 
 function AdminServiceRequests() {
@@ -14,7 +15,7 @@ function AdminServiceRequests() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/admin/service-requests',
+          `${API_BASE_URL}/api/admin/service-requests`,
           {
             headers: {
               Authorization: `Bearer ${token}`

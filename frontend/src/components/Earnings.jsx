@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import API_BASE_URL from '../config/api';
 import './Earnings.css';
 
 function Earnings() {
@@ -20,7 +21,7 @@ function Earnings() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/orders/entrepreneur-earnings',
+          `${API_BASE_URL}/api/orders/entrepreneur-earnings`,
           {
             headers: {
               Authorization: `Bearer ${token}`

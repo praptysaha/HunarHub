@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './AdminComplaints.css';
 
 function AdminComplaints() {
@@ -20,7 +21,7 @@ function AdminComplaints() {
     const fetchComplaints = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/complaints',
+          `${API_BASE_URL}/api/admin/complaints`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -67,7 +68,7 @@ function AdminComplaints() {
       );
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/complaints/${complaintId}`,
+        `${API_BASE_URL}/api/admin/complaints/${complaintId}`,
         {
           method: 'PUT',
           headers: {

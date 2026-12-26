@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function EntrepreneurOrders() {
   const [orders, setOrders] = useState([]);
@@ -12,7 +13,7 @@ function EntrepreneurOrders() {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        'http://localhost:5000/api/orders/entrepreneur-orders',
+        `${API_BASE_URL}/api/orders/entrepreneur-orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -52,7 +53,7 @@ function EntrepreneurOrders() {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `${API_BASE_URL}/api/orders/${orderId}/status`,
         {
           method: 'PUT',
           headers: {

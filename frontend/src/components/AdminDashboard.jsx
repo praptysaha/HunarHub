@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 import './AdminDashboard.css';
 
 function AdminDashboard() {
@@ -14,7 +15,7 @@ function AdminDashboard() {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        'http://localhost:5000/api/admin/entrepreneurs',
+        `${API_BASE_URL}/api/admin/entrepreneurs`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -47,7 +48,7 @@ function AdminDashboard() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/admin/entrepreneurs',
+          `${API_BASE_URL}/api/admin/entrepreneurs`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -90,7 +91,7 @@ function AdminDashboard() {
       const token = localStorage.getItem('hunarhub_token');
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/entrepreneurs/${id}/${action}`,
+        `${API_BASE_URL}/api/admin/entrepreneurs/${id}/${action}`,
         {
           method: 'PUT',
           headers: {

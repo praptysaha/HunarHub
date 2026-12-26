@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function Auth({ mode, onClose, onLoginSuccess }) {
   const [isLogin, setIsLogin] = useState(mode === 'login');
@@ -33,7 +34,7 @@ function Auth({ mode, onClose, onLoginSuccess }) {
         : 'register';
 
       const response = await fetch(
-        `http://localhost:5000/api/auth/${endpoint}`,
+        `${API_BASE_URL}/api/auth/${endpoint}`,
         {
           method: 'POST',
           headers: {

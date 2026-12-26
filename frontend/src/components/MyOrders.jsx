@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function MyOrders() {
   const [orders, setOrders] = useState([]);
@@ -16,7 +17,7 @@ function MyOrders() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/orders/my-orders',
+          `${API_BASE_URL}/api/orders/my-orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -49,7 +50,7 @@ function MyOrders() {
         const token = localStorage.getItem('hunarhub_token');
 
         const response = await fetch(
-          'http://localhost:5000/api/reviews/my-reviews',
+          `${API_BASE_URL}/api/reviews/my-reviews`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -113,7 +114,7 @@ function MyOrders() {
 
       const token = localStorage.getItem('hunarhub_token');
 
-      const response = await fetch('http://localhost:5000/api/reviews', {
+      const response = await fetch(`${API_BASE_URL}/api/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -183,7 +184,7 @@ function MyOrders() {
               <div className="my-order-card" key={order._id}>
                 {order.product?.image ? (
                   <img
-                    src={`http://localhost:5000${order.product.image}`}
+                    src={`${API_BASE_URL}${order.product.image}`}
                     alt={order.productName}
                   />
                 ) : (

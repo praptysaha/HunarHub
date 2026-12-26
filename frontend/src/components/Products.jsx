@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import API_BASE_URL from '../config/api';
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -26,7 +27,7 @@ function Products() {
   const fetchProducts = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/products/my-products',
+        `${API_BASE_URL}/api/products/my-products`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -52,7 +53,7 @@ function Products() {
   const fetchCategories = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/categories'
+        `${API_BASE_URL}/api/categories`
       );
 
       const data = await response.json();
@@ -129,7 +130,7 @@ function Products() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/products/upload-image',
+        `${API_BASE_URL}/api/products/upload-image`,
         {
           method: 'POST',
           headers: {
@@ -154,7 +155,7 @@ function Products() {
     } catch (error) {
       setImagePreview(
         formData.image
-          ? `http://localhost:5000${formData.image}`
+          ? `${API_BASE_URL}${formData.image}`
           : ''
       );
 
@@ -177,8 +178,8 @@ function Products() {
 
     try {
       const url = editingId
-        ? `http://localhost:5000/api/products/${editingId}`
-        : 'http://localhost:5000/api/products';
+        ? `${API_BASE_URL}/api/products/${editingId}`
+        : `${API_BASE_URL}/api/products`;
 
       const response = await fetch(url, {
         method: editingId ? 'PUT' : 'POST',
@@ -216,7 +217,7 @@ function Products() {
 
     setImagePreview(
       product.image
-        ? `http://localhost:5000${product.image}`
+        ? `${API_BASE_URL}${product.image}`
         : ''
     );
 
@@ -251,7 +252,7 @@ function Products() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${id}`,
+        `${API_BASE_URL}/api/products/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -401,7 +402,7 @@ function Products() {
               >
                 {product.image && (
                   <img
-                    src={`http://localhost:5000${product.image}`}
+                    src={`${API_BASE_URL}${product.image}`}
                     alt={product.name}
                     style={{
                       width: '100%',

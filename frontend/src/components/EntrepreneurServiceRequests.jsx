@@ -1,5 +1,6 @@
 
 import { useEffect, useState, useCallback } from 'react';
+import API_BASE_URL from '../config/api';
 
 function EntrepreneurServiceRequests() {
   const [requests, setRequests] = useState([]);
@@ -12,7 +13,7 @@ function EntrepreneurServiceRequests() {
   const fetchRequests = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/service-requests/entrepreneur-requests',
+        `${API_BASE_URL}/api/service-requests/entrepreneur-requests`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -48,7 +49,7 @@ function EntrepreneurServiceRequests() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/service-requests/${requestId}/status`,
+        `${API_BASE_URL}/api/service-requests/${requestId}/status`,
         {
           method: 'PUT',
           headers: {

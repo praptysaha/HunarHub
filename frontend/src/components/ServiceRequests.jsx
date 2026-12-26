@@ -1,5 +1,6 @@
 
 import { useEffect, useState, useCallback } from 'react';
+import API_BASE_URL from '../config/api';
 
 function ServiceRequests() {
   const [entrepreneurs, setEntrepreneurs] = useState([]);
@@ -25,8 +26,8 @@ function ServiceRequests() {
       };
 
       const [entrepreneurResponse, requestResponse] = await Promise.all([
-        fetch('http://localhost:5000/api/auth/entrepreneurs', { headers }),
-        fetch('http://localhost:5000/api/service-requests/my-requests', { headers })
+        fetch(`${API_BASE_URL}/api/auth/entrepreneurs`, { headers }),
+        fetch(`${API_BASE_URL}/api/service-requests/my-requests`, { headers })
       ]);
 
       const entrepreneurData = await entrepreneurResponse.json();
@@ -70,7 +71,7 @@ function ServiceRequests() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/service-requests',
+        `${API_BASE_URL}/api/service-requests`,
         {
           method: 'POST',
           headers: {
