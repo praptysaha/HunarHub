@@ -151,7 +151,11 @@ function BusinessProfile({ user }) {
                 <article className="business-product-card" key={product._id}>
                   {product.image ? (
                     <img
-                      src={`${API_BASE_URL}${product.image}`}
+                      src={
+                        product.image.startsWith('http')
+                          ? product.image
+                          : `${API_BASE_URL}${product.image}`
+                      }
                       alt={product.name}
                     />
                   ) : (

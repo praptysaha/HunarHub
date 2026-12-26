@@ -295,7 +295,11 @@ function BrowseProducts() {
               <div className="browse-product-card" key={product._id}>
                 {product.image ? (
                   <img
-                    src={`${API_BASE_URL}${product.image}`}
+                    src={
+                      product.image.startsWith('http')
+                        ? product.image
+                        : `${API_BASE_URL}${product.image}`
+                    }
                     alt={product.name}
                   />
                 ) : (
@@ -375,7 +379,11 @@ function BrowseProducts() {
 
             {selectedProduct.image && (
               <img
-                src={`${API_BASE_URL}${selectedProduct.image}`}
+                src={
+                  selectedProduct.image.startsWith('http')
+                    ? selectedProduct.image
+                    : `${API_BASE_URL}${selectedProduct.image}`
+                }
                 alt={selectedProduct.name}
               />
             )}

@@ -155,7 +155,9 @@ function Products() {
     } catch (error) {
       setImagePreview(
         formData.image
-          ? `${API_BASE_URL}${formData.image}`
+          ? formData.image.startsWith('http')
+            ? formData.image
+            : `${API_BASE_URL}${formData.image}`
           : ''
       );
 
@@ -217,7 +219,9 @@ function Products() {
 
     setImagePreview(
       product.image
-        ? `${API_BASE_URL}${product.image}`
+        ? product.image.startsWith('http')
+          ? product.image
+          : `${API_BASE_URL}${product.image}`
         : ''
     );
 
@@ -402,7 +406,11 @@ function Products() {
               >
                 {product.image && (
                   <img
-                    src={`${API_BASE_URL}${product.image}`}
+                    src={
+                      product.image.startsWith('http')
+                        ? product.image
+                        : `${API_BASE_URL}${product.image}`
+                    }
                     alt={product.name}
                     style={{
                       width: '100%',

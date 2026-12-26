@@ -184,7 +184,11 @@ function MyOrders() {
               <div className="my-order-card" key={order._id}>
                 {order.product?.image ? (
                   <img
-                    src={`${API_BASE_URL}${order.product.image}`}
+                    src={
+                      order.product.image.startsWith('http')
+                        ? order.product.image
+                        : `${API_BASE_URL}${order.product.image}`
+                    }
                     alt={order.productName}
                   />
                 ) : (
